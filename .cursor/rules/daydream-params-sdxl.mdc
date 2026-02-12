@@ -1,0 +1,91 @@
+---
+alwaysApply: false
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.daydream.live/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# SDXL
+
+> Information of SDXL parameter configuration
+
+These are the parameters available when using the SDXL model.
+
+## Available Controlet for only SDXL
+
+<Callout icon="sliders" color="#FFC107" iconType="regular">
+  **SDXL Models** (`stabilityai/sdxl-turbo`):
+
+  * `xinsir/controlnet-depth-sdxl-1.0`: High-resolution depth guidance for SDXL models
+  * `xinsir/controlnet-canny-sdxl-1.0`: SDXL-optimized canny edge detection
+  * `xinsir/controlnet-tile-sdxl-1.0`: Tile-based control for SDXL texture generation
+</Callout>
+
+## Available Parameters for only SDXL
+
+<Note>
+  Parameters are <u>**also**</u> loaded with these values as default when creating a new stream on <u>**this**</u> specific pipeline.
+</Note>
+
+```json  theme={null}
+{
+  "params": {
+    "seed": 789,
+    "delta": 0.7,
+    "width": 512,
+    "height": 512,
+    "prompt": "blooming flower",
+    "model_id": "stabilityai/sdxl-turbo",
+    "lora_dict": null,
+    "ip_adapter": {
+      "scale": 0.5,
+      "enabled": true
+    },
+    "controlnets": [
+      {
+        "enabled": true,
+        "model_id": "xinsir/controlnet-depth-sdxl-1.0",
+        "preprocessor": "depth_tensorrt",
+        "conditioning_scale": 0.4,
+        "preprocessor_params": {},
+        "control_guidance_end": 1,
+        "control_guidance_start": 0
+      },
+      {
+        "enabled": true,
+        "model_id": "xinsir/controlnet-canny-sdxl-1.0",
+        "preprocessor": "canny",
+        "conditioning_scale": 0.1,
+        "preprocessor_params": {},
+        "control_guidance_end": 1,
+        "control_guidance_start": 0
+      },
+      {
+        "enabled": true,
+        "model_id": "xinsir/controlnet-tile-sdxl-1.0",
+        "preprocessor": "feedback",
+        "conditioning_scale": 0.1,
+        "preprocessor_params": {},
+        "control_guidance_end": 1,
+        "control_guidance_start": 0
+      }
+    ],
+    "acceleration": "tensorrt",
+    "do_add_noise": true,
+    "t_index_list": [5, 15, 32],
+    "use_lcm_lora": true,
+    "guidance_scale": 1,
+    "negative_prompt": "blurry, low quality, flat, 2d",
+    "num_inference_steps": 50,
+    "use_denoising_batch": true,
+    "normalize_seed_weights": true,
+    "normalize_prompt_weights": true,
+    "seed_interpolation_method": "linear",
+    "ip_adapter_style_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Fractal_Xaos_psychedelic.png",
+    "enable_similar_image_filter": false,
+    "prompt_interpolation_method": "slerp",
+    "similar_image_filter_threshold": 0.98,
+    "similar_image_filter_max_skip_frame": 10
+  }
+}
+```
